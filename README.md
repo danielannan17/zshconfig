@@ -46,6 +46,10 @@ Patches in `patches/` are applied automatically by `setup.sh`.
 One file per plugin, named `<plugin-name>.patch`.
 
 - **[zsh-ai.patch](patches/zsh-ai.patch)** — defers API key validation to query time instead of plugin load time
+## Resuming clodex sessions
+
+A session that ran a non-Claude model (through [clodex](https://github.com/bman654/clodex)) only works when resumed with `clodex claude --resume <id>`. `claude-resume.zsh` wraps `claude` in zsh so that a plain resume does this by itself, whether it is typed by hand or by herdr's restore or the session parker. A resume that names no session ID (the picker, `--continue`) also goes through clodex, which passes Claude models through. Anything that runs the `claude` binary without an interactive zsh is not covered. Needs `jq`.
+
 ## Theme — Slash
 
 The custom theme at `themes/slash.zsh-theme` provides two prompt styles. Copy the one you want into your `.zshrc`:
